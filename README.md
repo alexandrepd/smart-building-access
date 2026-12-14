@@ -18,7 +18,8 @@ Preparação para entrevista: [README-ENTREVISTA.md](README-ENTREVISTA.md).
 
 - .NET SDK 10.0.102 ou patch compatível.
 - PostgreSQL 18 para executar a API localmente.
-- Node.js compatível com a versão Angular e npm para executar a interface.
+- Node.js compatível com a versão Angular (por exemplo, Node.js 24.15 ou superior
+  na série 24) e npm para executar a interface.
 
 ## Configuração local
 
@@ -55,6 +56,12 @@ npm start --prefix src/smart-building-web
 ```
 
 O servidor de desenvolvimento encaminha `/api` para `http://localhost:5077`, o perfil HTTP da API. Para autenticar localmente, configure a chave JWT e o Admin inicial através de User Secrets conforme [Autenticação e autorização](Docs/authentication-authorization.md).
+
+## Integração contínua
+
+O GitHub Actions compila a solução e executa os testes unitários .NET, além de
+compilar e testar o frontend Angular. O workflow não valida a integração com
+PostgreSQL nem executa testes de ponta a ponta.
 
 ## Executar com Docker Compose
 
